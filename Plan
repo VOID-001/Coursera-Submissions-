@@ -1,0 +1,212 @@
+
+# Recipe/Checklist for CUDA at Scale Project
+
+## 📋 ASSIGNMENT REQUIREMENTS BREAKDOWN
+
+### **Core Requirement:**
+- [ ] Process **LARGE AMOUNT** of data:
+  - **EITHER**: 100s of small images/signals
+  - **OR**: 10s of large images/videos
+
+### **Project Type (Choose ONE):**
+- [ ] **Image Processing** project
+- [ ] **Signal Processing** project
+
+---
+
+## 🛠️ WHAT NEEDS TO BE BUILT
+
+### **1. Code Repository Structure** (50% of grade)
+- [ ] Create public repository (GitHub/GitLab/BitBucket)
+- [ ] **README.md** with:
+  - [ ] Project description
+  - [ ] How to compile
+  - [ ] How to run
+  - [ ] Example usage
+  - [ ] Dependencies
+- [ ] **Source code files:**
+  - [ ] `.cu` files (CUDA kernels)
+  - [ ] `.cpp` files (main program, utilities)
+  - [ ] `.h` header files
+- [ ] **Makefile** (for compilation)
+- [ ] **run.sh** (optional but helpful - script to execute)
+- [ ] **CLI that takes arguments**:
+  ```bash
+  ./program --input <path> --output <path> [options]
+  ```
+- [ ] Follow **Google C++ Style Guide**
+
+### **2. Data Requirements**
+- [ ] **Input data** - Choose from provided sources:
+  - [ ] USC SIPI Image Database
+  - [ ] UC Irvine ML Repository (Iris, CMU Face, MNIST)
+  - [ ] Creative Commons images
+  - [ ] Aquila (audio/signals)
+  - [ ] Stanford STK (audio/signals)
+  - [ ] DSP Related instrument signals
+- [ ] Store **sample data** in repo OR link to download script
+- [ ] Ensure data is **sufficient quantity** (100s small or 10s large)
+
+### **3. Proof of Execution Artifacts** (25% of grade)
+- [ ] **Output files** showing code ran on multiple data pieces:
+  - [ ] Processed images (if image processing)
+  - [ ] Processed signals (if signal processing)
+  - [ ] Log files showing batch processing
+  - [ ] Screenshots of execution
+  - [ ] Performance metrics/timing logs
+- [ ] Store in `output/` or `results/` folder in repo
+- [ ] **Critical**: Must prove ran on **MULTIPLE** files, not just one
+
+### **4. Project Description** (25% of grade)
+Write description (in README or separate doc) covering:
+- [ ] **Purpose**: What does your project do?
+- [ ] **Algorithms/Kernels**: What CUDA kernels did you implement?
+- [ ] **Implementation details**: How does it work?
+- [ ] **Lessons learned**: What did you discover?
+- [ ] **Challenges faced**: What was difficult?
+- [ ] **Results**: What did you achieve?
+- [ ] **Performance metrics**: Speed improvements, GPU vs CPU comparison
+- [ ] Show **significant effort** beyond "hello world"
+
+---
+
+## 💻 TECHNICAL COMPONENTS TO BUILD
+
+### **Core Application:**
+- [ ] **File I/O system**:
+  - [ ] Read multiple input files (images or signals)
+  - [ ] Write multiple output files
+  - [ ] Handle batch processing
+
+- [ ] **CUDA Kernels** (at least 1, ideally 2-3):
+  - [ ] Implement parallel processing algorithm
+  - [ ] Examples:
+    - [ ] Image: blur, sharpen, edge detection, color conversion
+    - [ ] Signal: FFT, filtering, convolution, noise reduction
+
+- [ ] **Memory Management**:
+  - [ ] Allocate GPU memory (`cudaMalloc`)
+  - [ ] Copy data to GPU (`cudaMemcpy`)
+  - [ ] Launch kernels
+  - [ ] Copy results back to CPU
+  - [ ] Free GPU memory (`cudaFree`)
+
+- [ ] **Command Line Argument Parsing**:
+  ```cpp
+  int main(int argc, char** argv) {
+    // Parse --input, --output, etc.
+  }
+  ```
+
+- [ ] **Error Handling**:
+  - [ ] CUDA error checking
+  - [ ] File I/O error handling
+  - [ ] Input validation
+
+- [ ] **Batch Processing Loop**:
+  ```
+  For each input file:
+    - Load file
+    - Process on GPU
+    - Save result
+    - Log progress
+  ```
+
+### **Build System:**
+- [ ] **Makefile** that:
+  - [ ] Compiles CUDA code (`nvcc`)
+  - [ ] Links libraries
+  - [ ] Creates executable
+  - [ ] Has clean target
+
+- [ ] **run.sh** that:
+  - [ ] Runs program on sample data
+  - [ ] Demonstrates batch processing
+  - [ ] Generates proof of execution
+
+### **Environment Setup:**
+- [ ] **Dockerfile** with:
+  - [ ] NVIDIA CUDA base image
+  - [ ] Build tools installed
+  - [ ] Code compiled
+  - [ ] Ready to run
+
+- [ ] **OR**: Instructions for lab environment usage
+
+---
+
+## 📊 DATA PIPELINE
+
+```
+[Input Data]
+    ↓
+[Read Files] → Load 100s of small OR 10s of large files
+    ↓
+[CPU → GPU] → cudaMemcpy to device
+    ↓
+[CUDA Kernel] → Parallel processing on GPU
+    ↓
+[GPU → CPU] → cudaMemcpy to host
+    ↓
+[Write Files] → Save processed results
+    ↓
+[Output Data + Logs] → PROOF OF EXECUTION
+```
+
+---
+
+## ✅ MINIMUM VIABLE PROJECT
+
+**Bare minimum to pass:**
+1. ✅ Public repo with URL
+2. ✅ README.md with run instructions
+3. ✅ Working CUDA code that compiles
+4. ✅ CLI that takes arguments
+5. ✅ Makefile
+6. ✅ Processes multiple files (100s or 10s)
+7. ✅ Output files proving execution
+8. ✅ Description explaining what you did
+
+**To get full marks:**
+- All of above +
+- Clean, well-documented code
+- Google C++ Style Guide compliance
+- Thoughtful write-up with lessons learned
+- Performance analysis
+- Professional repository structure
+
+---
+
+## 🎯 PROJECT IDEAS (Choose ONE)
+
+### **Image Processing Options:**
+- [ ] Batch image blurring (Gaussian blur on 100s of images)
+- [ ] Edge detection (Sobel/Canny on image dataset)
+- [ ] Image resizing/scaling (resize 100s of images)
+- [ ] Color space conversion (RGB to Grayscale on batch)
+- [ ] Image filtering effects (sharpen, emboss, etc.)
+
+### **Signal Processing Options:**
+- [ ] Audio filtering (lowpass/highpass on .wav files)
+- [ ] FFT analysis (frequency analysis on signals)
+- [ ] Noise reduction (denoise multiple audio files)
+- [ ] Signal convolution (apply filters to signals)
+- [ ] Waveform generation/transformation
+
+---
+
+## 📦 DELIVERABLES CHECKLIST
+
+Before submission, verify:
+- [ ] ✅ Public repository URL works
+- [ ] ✅ README.md is complete and clear
+- [ ] ✅ Code compiles without errors
+- [ ] ✅ Code runs and processes multiple files
+- [ ] ✅ Output files are committed to repo
+- [ ] ✅ Logs/screenshots show execution
+- [ ] ✅ Project description is thorough
+- [ ] ✅ All support files included (Makefile, etc.)
+
+---
+
+**This is your complete recipe! Want me to start building any specific part?**
